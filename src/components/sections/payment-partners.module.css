@@ -1,0 +1,100 @@
+.section {
+  overflow: hidden;
+  background: #ffffff;
+  padding: 30px 0;
+}
+
+.viewport {
+  position: relative;
+  overflow: hidden;
+  max-width: 1200px;
+  margin: 0 auto;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: marquee 44s linear infinite;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 40px;
+  padding-right: 40px;
+}
+
+.logo {
+  position: relative;
+  height: 65px;
+  flex-shrink: 0;
+}
+
+.image {
+  object-fit: contain;
+  object-position: center;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 22px 0;
+  }
+
+  .group {
+    gap: 28px;
+    padding-right: 28px;
+  }
+
+  .logo {
+    height: 45px;
+    max-width: 155px;
+  }
+
+  .track {
+    animation-duration: 36s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    will-change: auto;
+    width: 100%;
+  }
+
+  .group:not(:first-child) {
+    display: none;
+  }
+
+  .group {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 20px;
+    gap: 24px;
+  }
+
+  .viewport {
+    mask-image: none;
+  }
+}
